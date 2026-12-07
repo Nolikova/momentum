@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
+
+:root {
+  box-sizing: border-box;
+  --clock-size: 20vw;
+  --max-clock-size: 30vh;
+  --hour: 0deg;
+  --min: 0deg;
+  --sec: 0deg;
+  --text-main-col: #fff;
+  --text-sz: 15px;
+  --text-fam: 'Rye', cursive;
+}
+
+html, * {
+  box-sizing: inherit;
+  padding: 0;
+  margin: 0;
+  font-size: var(--text-sz);
+}
+
+body {
+  height: 100vh;
+  color: var(--text-main-col);
+}
+
+#root {
+  height: 100%;
+  padding: 10px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  transition: background .3s ease-in-out;
+
+  display: grid;
+  grid-template: 100% / 30vw auto;
+  gap: 10px;
+}
+.grey {
+  background-color: rgba(0,0,0,.5);
+}
+.border {
+  border-radius: 10px;
+}
+.disabled {
+  opacity: .6;
+}
+.p {
+  padding: .5rem;
+}
+.aside, .main {
+  height: 100%;
+}
+.aside {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 3vh;
+}
+.aside__top, .aside__bottom {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 20px;
+}
+.aside__bottom {
+  padding-top: 3vh;
+}
+.main {
+  /* display: grid; */
+  width: 100%;
+  /* flex-direction: column; */
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 0fr 3fr 0fr;
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+}
+
+/* greeting */
+.greeting {
+  height: 4rem;
+  font-size: var(--text-sz);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.greeting__header {
+  font-size: 2rem;
+}
+.greeting__header--name, .greeting__header--text {
+  font-size: inherit;
+}
+.greeting__header--name {
+  cursor: pointer;
+}
+.greeting__header--name:focus {
+  animation: shine 2s ease-in-out infinite;
+}
+@keyframes shine {
+  from {
+    opacity: .6;
+  }
+  50% {
+    opacity: .9;
+  }
+  to {
+    opacity: .6;
+  }
+}
+/* aside elements */
+/* clock */
+.clock {
+  width: var(--clock-size);
+  height: var(--clock-size);
+  max-height: var(--max-clock-size);
+  max-width: var(--max-clock-size);
+  position: relative;
+  border-radius: 50%;
+  background-image: url(./assets/img/watch.jpeg);
+  background-size: 120%;
+  background-position: center 45%;
+}
+#hour, #min, #sec {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#hour {
+  transform: rotate(var(--hour));
+}
+#min {
+  transform: rotate(var(--min));
+}
+#sec {
+  transform: rotate(var(--sec));
+}
+.clock__hour-arrow, .clock__min-arrow, .clock__sec-arrow {
+  display: block;
+}
+.clock__hour-arrow {
+  width: 10px;
+  height: 25%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background-color: #000;
+}
+.clock__min-arrow {
+  width: 6px;
+  height: 35%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background-color: rgb(145 87 11);
+}
+.clock__sec-arrow {
+  width: 3px;
+  height: 50%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background-color: rgb(187 60 60 / 60%);
+}
+.digital-clock {
+  font-family: var(--text-fam);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  column-gap: 5px;
+}
+.digital-clock__part--left {
+  display: flex;
+  justify-content: right;
+}
+.digital-clock__main-time {
+  font-size: 1rem;
+  text-align: right;
+}
+.digital-clock__main-time--sec {
+  font-size: .7rem;
+  display: inline-block;
+  width: 1rem;
+}
+
+/* date */
+.date {
+  font-family: var(--text-fam);
+  text-transform: capitalize;
+}
+
+/* bg */
+.bg {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 5px;
+}
+.bg__text {
+  display: flex;
+  align-items: center;
+}
+.bg__btn {
+  align-items: center;
+  width: 20%;
+  min-width: 40px;
+  padding: 0.5rem;
+  cursor: pointer;
+  background-color: rgba(143, 143, 143, 0.5);
+  color: #fff;
+  border: none;
+  transition: background-color .2s ease-in-out;
+}
+.bg__btn:hover {
+  background-color: rgba(143, 143, 143, 0.9);
+}
+.bg__btn:disabled {
+  cursor: wait;
+}
+
+/* player */
+.player {
+  width: 100%;
+  background-color: rgba(255,255,255,.7);
+}
+.player__controls {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  column-gap: .5rem;
+}
+.player__controls--name {
+  color: #000;
+  margin-bottom: .5rem;
+}
+.player__controls--top {
+  padding-bottom: .5rem;
+  border-bottom: 3px solid rgb(136, 136, 136);
+  margin-bottom: .5rem;
+}
+.player__controls--bottom {
+  justify-content: space-between;
+}
+.player__controls--bottom-left {
+  display: flex;
+  align-items: center;
+  column-gap: .5rem;
+}
+.player__track {
+  width: 100%;
+  height: 1.5rem;
+  overflow: hidden;
+  border-radius: .4rem;
+  border: 3px solid rgb(136, 136, 136);
+  cursor: pointer;
+}
+.player__bar {
+  display: inline-block;
+  height: 100%;
+  width: 3px;
+  background-color: #fff;
+  margin-left: 0;
+  margin-right: auto;
+}
+.player__btn {
+  background-color: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.player__btn:disabled {
+  cursor: not-allowed;
+}
+.player__btn>span {
+  font-size: 1.5rem;
+}
+.player__play>span {
+  font-size: 2rem;
+}
+.player__download {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+  color: #000;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3rem;
+  font-weight: bold;
+}
+.player__download:visited {
+  text-decoration: none;
+} 
+.player__time {
+  color: #000;
+  width: 40%;
+  text-align: right;
+}
+
+/* quote */
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  font-size: 1.3rem;
+}
+.quote__text {
+  font-size: inherit;
+  padding: 0 1rem;
+}
+.quote__author {
+  text-align: right;
+}
+.quote__top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+}
+.quote__btn {
+  font-size: inherit;
+  font-weight: 900;
+  border: none;
+  background-color: transparent;
+  color: var(--text-main-col);
+  cursor: pointer;
+  text-shadow: 1px 1px 4px var(--text-main-col);
+  transform: scale(1);
+  transition: all .3s ease-in-out;
+}
+.quote__btn:hover {
+  transform: scale(1.3);
+  text-shadow: 1px 6px 4px var(--text-main-col);
+}
+.quote__btn:disabled {
+  opacity: .1;
+  cursor: not-allowed;
+}
+
+.weather {
+  position: relative;
+}
+.weather__inner {
+  margin-top: 1rem;
+}
+.weather__item {
+  padding: .4rem 0;
+}
+.weather__item:not(:last-child) {
+  border-bottom: 1px solid #fff;
+}
+.weather__warn {
+  display: none;
+  position: absolute;
+  width: 100%;
+  top: 2rem;
+  background-color: rgb(255, 169, 169);
+  color: #000;
+  font-weight: 900;
+  z-index: 100;
+  text-align: center;
+  padding: 2rem .4rem;
+}
+.weather__warn.visible {
+  display: block;
+}
+.weather__icon {
+  display: flex;
+  align-items: center;
+}
+#icon .weather-icon {
+  display: flex;
+  padding-right: .5rem;
+  font-size: 2rem;
+}
+.weather__sync {
+  display: none;
+  position: absolute;
+  width: 100%;
+  font-size: 20vh;
+  text-align: center;
+  padding: 5rem;
+  opacity: .3;
+  animation: loading 4s linear infinite;
+}
+.weather__sync.visible {
+  display: block;
+}
+@keyframes loading {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --text-sz: 12px;
+  }
+  .clock__hour-arrow {
+    width: 6px;
+  }
+  .clock__min-arrow {
+    width: 4px;
+  }
+  .clock__sec-arrow {
+    width: 2px;
+  }
+}
+
+@media (max-width: 785px) {
+  #root {
+    grid-template: none;
+  }
+  .aside {
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+    column-gap: 5vw;
+    padding-top: 0;
+  }
+  .aside__bottom {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  :root {
+    --text-sz: 10px;
+  }
+  .aside {
+    flex-direction: column;
+  }
+  .aside__bottom {
+    padding-top: 4vh;
+  }
+  .digital-clock {
+    align-items: baseline;
+  }
+  .digital-clock__main-time {
+    font-size: 2rem;
+  }
+  .digital-clock__main-time--sec {
+    width: 2rem;
+    font-size: 1.7rem;
+  }
+  .clock {
+    display: none;
+  }
+}

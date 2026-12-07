@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momentum</title>
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,1,0" />
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="./owfont-regular.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="root">
+    <aside class="aside grey border p">
+      <div class="aside__top">
+        <div class="clock" id="clock">
+          <div id="hour"><span class="clock__hour-arrow"></span></div>
+          <div id="min"><span class="clock__min-arrow"></span></div>
+          <div id="sec"><span class="clock__sec-arrow"></span></div>
+        </div>
+        <div class="digital-clock" id="digital-clock">
+          <div class="digital-clock__part digital-clock__part--left">
+            <p class="digital-clock__part digital-clock__main-time" id="digital-main">00:00</p>
+          </div>
+          <div class="digital-clock__part">
+            <span class="digital-clock__main-time digital-clock__main-time--sec" id="digital-sec">00</span>
+            <span class="digital-clock__main-time digital-clock__main-time--sec" id="digital-day-half">AM</span>
+          </div>
+        </div>
+        <div class="date">
+          <p class="date__text">
+            <span class="date__text--weekday" id="weekday">Sunday</span>,
+            <span class="date__text--month" id="month">May</span>
+            <span class="date__text--day" id="day">16</span>
+          </p>
+        </div>
+      </div>
+      <div class="aside__bottom">
+        <div class="bg">
+          <button class="bg__btn bg__prev border" id="prev-bg">
+            <span class="material-symbols-outlined">
+              arrow_back
+            </span>
+          </button>
+          <p class="bg__text">Change background</p>
+          <button class="bg__btn bg__next border" id="next-bg">
+            <span class="material-symbols-outlined">
+              arrow_forward
+            </span>
+          </button>
+        </div>
+        <div class="player border p" id="player">
+          <p class="player__controls--name" id="track-name"></p>
+          <div class="player__controls player__controls--top">
+            <button class="player__btn player__play" id="play">
+              <span class="material-symbols-outlined" id="play-icon">
+                play_arrow
+              </span>
+            </button>
+            <button class="player__btn player__prev" id="play-prev" disabled>
+              <span class="material-symbols-outlined">
+                skip_previous
+              </span>
+            </button>
+            <div class="player__track" id="track">
+              <span class="player__bar" id="track-bar"></span>
+            </div>
+            <button class="player__btn player__next" id="play-next">
+              <span class="material-symbols-outlined">
+                skip_next
+              </span>
+            </button>
+          </div>
+          <div class="player__controls player__controls--bottom">
+            <div class="player__controls--bottom-left">
+              <a class="player__btn player__download" id="download" download href="">
+                <span class="material-symbols-outlined">
+                  browser_updated
+                </span>
+              </a>
+              <input class="player__sound" type="range" name="sound" id="sound" min="0" max="1" step="0.1" value="0.1">
+              <button class="player__btn player__volume-off" id="volume-off">
+                <span class="material-symbols-outlined" id="volume-off-icon">
+                  volume_off
+                </span>
+              </button>
+            </div>
+            <p class="player__time">
+              <span class="player__current" id="player-current-t">00:00</span>
+              <span class="player__total" id="player-total-t">00:00</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="greeting grey border p">
+        <h1 class="greeting__header">
+          <span class="greeting__header--text" id="greeting"></span>
+          <span class="greeting__header--name" id="name" contenteditable></span>
+        </h1>
+      </div>
+      <div class="weather" id="weather">
+        <span class="weather__sync material-symbols-outlined" id="sync">
+          sync
+        </span>
+        <div class="weather__warn border p" id="weather-warn">
+          <p>Please, check the city!</p>
+          <p>Click to close</p>
+        </div>
+        <div class="weather__inner grey border p" id='weather-inner'>
+          <div class="weather__item weather__city" id="city" contenteditable></div>
+          <div class="weather__item weather__icon">
+            <span id="icon">
+              <i class="weather-icon owf">loading</i>
+            </span>
+            <span class="weather__descr" id="weather-descr">loading</span>
+          </div>
+          <div class="weather__item weather__temperature">
+            Temperature: <span id="temperature">15</span>˚C
+          </div>
+          <div class="weather__item weather__wind">
+            Wind speed: <span id="wind">150</span>m/s
+          </div>
+          <div class="weather__item weather__humidity">
+            Humidity: <span id="humidity">30</span>%
+          </div>
+        </div>
+      </div>
+      <div class="quote grey border p">
+        <div class="quote__top">
+          <button class="quote__btn quote__btn--prev" id="quote-prev">&larr;</button>
+          <p class="quote__text" id="quote"></p>
+          <button class="quote__btn quote__btn--next" id="quote-next">&rarr;</button>
+        </div>
+        <p class="quote__author" id="quote-author">Unknown</p>
+      </div>
+    </main>
+  </div>
+  <script src="./src/Greeting/index.js"></script>
+  <script src="./src/Back/index.js"></script>
+  <script src="./src/Clock/index.js"></script>
+  <script src="./src/Date/index.js"></script>
+  <script src="./src/Quote/index.js"></script>
+  <script src="./src/Player/index.js"></script>
+  <script src="./src/Weather/index.js"></script>
+</body>
+
+</html>
